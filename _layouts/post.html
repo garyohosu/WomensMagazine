@@ -40,7 +40,7 @@ layout: default
       {% if page.image %}
       <div class="mt-12 -mx-8 md:-mx-14 relative group overflow-hidden" data-aos="zoom-in" data-aos-delay="500">
         <div class="absolute inset-0 bg-brand-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
-        <img src="{{ page.image }}" alt="{{ page.title }}" class="w-full object-cover max-h-[550px] transform transition-transform duration-[2s] ease-out group-hover:scale-105">
+        <img src="{{ page.image | relative_url | escape }}" alt="{{ page.title }}" class="w-full object-cover max-h-[550px] transform transition-transform duration-[2s] ease-out group-hover:scale-105">
       </div>
       {% endif %}
     </header>
@@ -69,7 +69,8 @@ layout: default
                 prose-img:rounded-[1.5rem] prose-img:shadow-xl prose-img:my-12 prose-img:transform prose-img:hover:scale-[1.01] prose-img:transition-transform prose-img:duration-500
                 prose-a:text-brand-600 prose-a:font-bold prose-a:no-underline prose-a:border-b-2 prose-a:border-brand-200 hover:prose-a:border-brand-500 prose-a:transition-colors"
          data-aos="fade-up">
-      {{ content }}
+      {% assign asset_prefix = '/assets/' | relative_url | prepend: 'src="' %}
+      {{ content | replace: 'src="/assets/', asset_prefix }}
     </div>
 
     <!-- Amazon Associate Box -->
