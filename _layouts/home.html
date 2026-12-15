@@ -42,7 +42,7 @@ layout: default
       {% if post.image %}
       <div class="relative overflow-hidden rounded-[2rem] mb-6 aspect-[4/3] shadow-md group-hover:shadow-2xl group-hover:shadow-brand-200/50 transition-all duration-500 cursor-pointer">
         <a href="{{ post.url | relative_url }}" class="block w-full h-full">
-          <img src="{{ post.image }}" alt="{{ post.title }}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000 ease-out">
+          <img src="{{ post.image | relative_url | escape }}" alt="{{ post.title }}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           
           <!-- Hover Overlay Icon -->
